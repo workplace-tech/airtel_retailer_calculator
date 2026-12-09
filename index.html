@@ -178,14 +178,21 @@
 
 	<script>
 	const f=n=>"₹"+Math.round(n).toLocaleString('en-IN');
-	const rates={recharge:0.03,mnpOtf:235,participation:0.014,nonMnp:135,wifi:400,simSwap:10,dth:400,afs:0.02,sba:50};
+	const rates={recharge:0.03,mnpOtf:260,participation:0.014,nonMnp:135,wifi:400,simSwap:10,dth:400,afs:0.02,sba:50};
 	const percentageRates=new Set(['recharge','participation','afs']);
 	document.querySelectorAll('[data-rate]').forEach(input=>{
 	  const key=input.dataset.rate;
 	  if(key!=='mnpSlab') input.value=percentageRates.has(key)?`${Number((rates[key]*100).toFixed(2))}%`:f(rates[key]);
 	});
 	const v=id=>+document.getElementById(id).value||0;
-	const mnpRate=totalGad=>totalGad>=75?260:totalGad>=35?210:totalGad>=20?160:0;
+	const mnpRate=totalGad=>{
+	  if(totalGad>=50) return 200;
+	  if(totalGad>=40) return 150;
+	  if(totalGad>=30) return 125;
+	  if(totalGad>=20) return 100;
+	  if(totalGad>=10) return 75;
+	  return 0;
+	};
 
 	function calc(){
 	const tertiary=v('tertiary');
