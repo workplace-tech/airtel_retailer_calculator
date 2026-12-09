@@ -140,7 +140,52 @@
 	  <div class="input-pair"><input id="upgrade" aria-label="upgrade input" type="number" oninput="calc()"><input type="text" readonly data-rate="dth" aria-label="DTH lead rate" title="DTH lead rate"></div>
 	  <div class="result" id="upgradeVal">₹0</div>
 	</div>
-	};
+
+	<div class="row">
+	  <div>AFS ( Loan )</div>
+	  <div class="input-pair"><input id="star" aria-label="star input" type="number" oninput="calc()"><input type="text" readonly data-rate="afs" aria-label="AFS loan rate" title="AFS loan rate"></div>
+	  <div class="result" id="starVal">₹0</div>
+	</div>
+
+	<div class="row">
+	  <div>SBA Opening</div>
+	  <div class="input-pair"><input id="sba" aria-label="sba input" type="number" oninput="calc()"><input type="text" readonly data-rate="sba" aria-label="SBA opening rate" title="SBA opening rate"></div>
+	  <div class="result" id="sbaVal">₹0</div>
+	</div>
+
+	</div>
+	</div>
+
+	<!-- TOTAL -->
+	<div class="card">
+	<div class="card-body">
+	<div class="row summary">
+	  <div>Total Incentive</div><div></div>
+	  <div class="result" id="total">₹0</div>
+	</div>
+
+	<div class="controls">
+	<button class="secondary" onclick="resetAll()">Reset</button>
+	<button onclick="shareTelegram()">Telegram</button>
+	<button class="whatsapp" onclick="shareWhatsApp()">
+	<i class="fa-brands fa-whatsapp"></i>
+	</button>
+	</div>
+	</div>
+	</div>
+
+	</div>
+
+	<script>
+	const f=n=>"₹"+Math.round(n).toLocaleString('en-IN');
+	const rates={recharge:0.03,mnpOtf:235,participation:0.014,nonMnp:135,wifi:400,simSwap:10,dth:400,afs:0.02,sba:50};
+	const percentageRates=new Set(['recharge','participation','afs']);
+	document.querySelectorAll('[data-rate]').forEach(input=>{
+	  const key=input.dataset.rate;
+	  if(key!=='mnpSlab') input.value=percentageRates.has(key)?`${Number((rates[key]*100).toFixed(2))}%`:f(rates[key]);
+	});
+	const v=id=>+document.getElementById(id).value||0;
+	const mnpRate=totalGad=>totalGad>=75?260:totalGad>=35?210:totalGad>=20?160:0;
 
 	function calc(){
 	const tertiary=v('tertiary');
